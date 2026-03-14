@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User's configuration including freelancer profile and search profiles.",
+      "type": "object",
+      "properties": {
+        "freelancerProfile": {
+          "type": "object",
+          "description": "The user's freelancer profile details.",
+          "properties": {
+            "name": { "type": "string" },
+            "skills": { "type": "array", "items": { "type": "string" } },
+            "portfolioDescriptions": { "type": "string" },
+            "tonePreferences": { "type": "string" },
+            "hourlyRateMin": { "type": "number" },
+            "hourlyRateMax": { "type": "number" },
+            "specializationSummary": { "type": "string" }
+          }
+        },
+        "searchProfiles": {
+          "type": "array",
+          "description": "The user's saved search profiles.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "targetKeywords": { "type": "array", "items": { "type": "string" } },
+              "excludedTerms": { "type": "array", "items": { "type": "string" } },
+              "budgetFloor": { "type": "number" },
+              "experienceLevels": { "type": "array", "items": { "type": "string" } },
+              "locationWhitelist": { "type": "array", "items": { "type": "string" } },
+              "maxProposalCount": { "type": "number" },
+              "isActive": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "Job": {
+      "title": "Job",
+      "description": "A job posting that the user has saved or analyzed.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "budget": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string" },
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "fixed": { "type": "number" }
+          }
+        },
+        "experienceLevel": { "type": "string" },
+        "category": { "type": "string" },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "proposalCount": { "type": "string" },
+        "postedAt": { "type": "string" },
+        "client": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "totalSpent": { "type": "number" },
+            "feedbackRating": { "type": "number" },
+            "hireCount": { "type": "number" },
+            "hireRate": { "type": "number" },
+            "location": { "type": "string" },
+            "paymentVerified": { "type": "boolean" },
+            "memberSince": { "type": "string" }
+          }
+        },
+        "status": { "type": "string" },
+        "statusHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "status": { "type": "string" },
+              "timestamp": { "type": "string" }
+            }
+          }
+        },
+        "relevanceScore": { "type": "number" },
+        "aiAnalysis": {
+          "type": "object",
+          "properties": {
+            "opportunitySummary": { "type": "string" },
+            "likelyPainPoints": { "type": "array", "items": { "type": "string" } },
+            "clientCaresMostAbout": { "type": "string" },
+            "urgencyLevel": { "type": "string" },
+            "idealFreelancerType": { "type": "string" },
+            "proposalHook": { "type": "string" },
+            "suggestedTalkingPoints": { "type": "array", "items": { "type": "string" } },
+            "likelyObjections": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "objection": { "type": "string" },
+                  "rebuttal": { "type": "string" }
+                }
+              }
+            },
+            "proposalDraft": { "type": "string" },
+            "analyzedAt": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores user configuration, freelancer profile, and search profiles."
+    },
+    "users/{userId}/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/Job" },
+      "description": "Stores jobs analyzed or saved by the user."
+    }
+  }
+}
